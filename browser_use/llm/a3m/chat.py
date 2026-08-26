@@ -136,7 +136,7 @@ class ChatA3M(BaseChatModel):
 		**kwargs: Any,
 	) -> ChatInvokeCompletion[T] | ChatInvokeCompletion[str]:
 		"""Invoke A3M Router with automatic provider selection."""
-		from a3m.router import RouteResponse
+		from a3m.router import RouteResponse  # pyright: ignore[reportMissingImports]
 
 		# Serialize messages for A3M
 		a3m_messages = A3MMessageSerializer.serialize(messages)
