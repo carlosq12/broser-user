@@ -10,22 +10,25 @@ from browser_use.llm.openai.serializer import OpenAIMessageSerializer
 
 
 class A3MMessageSerializer:
-    """
-    Serializer for converting browser-use messages to A3M Router format.
+	"""
+	Serializer for converting browser-use messages to A3M Router format.
 
-    A3M Router uses the OpenAI-compatible API, so we reuse the OpenAI serializer.
-    """
+	A3M Router uses the OpenAI-compatible API, so we reuse the OpenAI serializer.
+	"""
 
-    @staticmethod
-    def serialize(messages: list[BaseMessage]) -> list[dict]:
-        """
-        Convert a list of browser-use BaseMessage objects to A3M Router format.
+	@staticmethod
+	def serialize(messages: list[BaseMessage]) -> list[dict]:
+		"""
+		Convert a list of browser-use BaseMessage objects to A3M Router format.
 
-        Args:
-            messages: List of BaseMessage objects from browser-use
+		Args:
+		    messages: List of BaseMessage objects from browser-use
 
-        Returns:
-            List of message dicts in A3M Router format (OpenAI-compatible)
-        """
-        # A3M uses OpenAI-compatible format, delegate to existing serializer
-        return OpenAIMessageSerializer.serialize_messages(messages)
+		Returns:
+		    List of message dicts in A3M Router format (OpenAI-compatible)
+		"""
+		# A3M uses OpenAI-compatible format, delegate to existing serializer
+		result: list[dict] = list(
+			OpenAIMessageSerializer.serialize_messages(messages)  # pyright: ignore[reportReturnType, reportAssignmentType]
+		)
+		return result
